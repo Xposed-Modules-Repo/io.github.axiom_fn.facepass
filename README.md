@@ -28,6 +28,11 @@ ColorOS face unlock is 2D and less secure than fingerprint. With this on, apps c
 
 It goes by how the screen was last unlocked, until it locks again. If the screen was unlocked with face or Smart Lock, apps use fingerprint only. Individual apps can be set as "Exempt from unlock requirement".
 
+With this on, the lock screen changes as well:
+
+- On the lock screen, only fingerprint works. Swipe up, and face unlock starts once the password screen is fully shown.
+- Strict: swiping down on the lock screen opens the password screen directly, and only the password is accepted. Swiping down from the status bar, notifications or the fingerprint area works as before.
+
 ### Key-protected apps
 
 Some apps protect sign-in data with a key that accepts only fingerprint by default. With the experimental "Keystore keys" option on, these apps can use face too. See "Key-protected apps" below.
@@ -158,6 +163,11 @@ ColorOS 的人臉是 2D 辨識，安全性不如指紋。開啟後，只有螢�
 - 嚴格：以密碼解鎖螢幕後，App 才可使用人臉。
 
 判斷依據是這次解鎖螢幕的方式，直到下次鎖屏為止；以人臉或智慧解鎖解開螢幕時，App 只用指紋。個別 App 可設為「不受解鎖方式限制」。
+
+開啟解鎖方式限制後，鎖定畫面的操作也會改變。
+
+- 在鎖定畫面上只能用指紋解鎖。向上滑動後，等密碼輸入畫面完全顯示，人臉辨識才會啟動。
+- 嚴格模式下，在鎖定畫面向下滑動會直接開啟密碼輸入畫面，此時只能用密碼解鎖。從狀態列、通知或指紋辨識區域向下滑動，則維持原有操作。
 
 ### 受密鑰保護的 App
 
