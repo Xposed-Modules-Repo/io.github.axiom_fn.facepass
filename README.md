@@ -1,6 +1,6 @@
 # FacePass
 
-Source and downloads: https://github.com/axiom-fn/FacePass
+Downloads: https://github.com/axiom-fn/FacePass/releases
 
 FacePass is an LSPosed module that lets ColorOS face unlock be used for authentication in apps.
 
@@ -10,28 +10,11 @@ By default, ColorOS uses face only to unlock the screen, and apps can ask for fi
 
 ### Face authentication
 
-When an app shows the system authentication prompt, face and fingerprint are both active, and whichever passes first completes it.
-
-- Applies only to the apps you choose. Other apps are unchanged.
-- If face fails, you can switch to fingerprint right away.
-- Authentication that face cannot complete is handed to fingerprint.
-- Works with apps that use the legacy fingerprint API, and with cloned apps.
-- Also works for apps opened from the lock screen.
+The apps you choose can use face. Face and fingerprint run together, and whichever passes first completes it. Works with the legacy fingerprint API, cloned apps and the lock screen.
 
 ### Unlock requirement
 
-ColorOS face unlock is 2D and less secure than fingerprint. With this on, apps can use face only after the screen was unlocked in a way you trust; otherwise they use fingerprint only.
-
-- Off: apps can use face at any time.
-- Loose: apps can use face after the screen is unlocked with a password or fingerprint.
-- Strict: apps can use face after the screen is unlocked with a password.
-
-It goes by how the screen was last unlocked, until it locks again. If the screen was unlocked with face or Smart Lock, apps use fingerprint only. Individual apps can be set as "Exempt from unlock requirement".
-
-With this on, the lock screen changes as well:
-
-- On the lock screen, only fingerprint works. Swipe up, and face unlock starts once the password screen is fully shown.
-- Strict: swiping down on the lock screen opens the password screen directly, and only the password is accepted. Swiping down from the status bar, notifications or the fingerprint area works as before.
+Protection for 2D face: apps can use face only after the screen was unlocked with a password or fingerprint. Loose or strict, with per-app exemptions.
 
 ### Key-protected apps
 
@@ -39,22 +22,19 @@ Some apps protect sign-in data with a key that accepts only fingerprint by defau
 
 ### Fluid Cloud
 
-While face recognition runs, Fluid Cloud shows a lock and a face. The lock reflects the current state:
+A lock and a face in Fluid Cloud while face recognition runs; the lock opens when it passes. Adjustable length.
 
-- Scanning: the lock is closed.
-- Not recognized: the lock shakes.
-- Recognized: the lock opens.
+### Island
 
-Its length can be adjusted in FacePass, with a live preview while dragging.
+An unfolding animation for face recognition, with NFC payment support.
+
+### Success sounds
+
+Sounds for face verified and NFC payment succeeded, customizable.
 
 ### Authentication prompt
 
-- Per app: continue as soon as face passes, or wait for a tap on "Continue".
-- The background dims only slightly.
-
-### Settings
-
-Built with Miuix. Available in Simplified Chinese, Traditional Chinese and English, or follows the system language. Apps can be searched, and system apps can be shown.
+Continue as soon as face passes, set per app.
 
 ## Requirements
 
@@ -65,7 +45,7 @@ ColorOS 16 and earlier are not supported.
 
 ## Installation
 
-1. Install FacePass, enable it in LSPosed, and select "System Framework" and "System UI".
+1. Install FacePass, enable it in LSPosed, and select "System Framework", "System UI" and "NFC Service".
 2. Reboot.
 3. Open FacePass and choose the apps that should use face.
 
@@ -82,12 +62,13 @@ This feature is experimental and changes how the system treats this kind of auth
 
 ## How it works
 
-- FacePass runs only in System Framework and System UI. It does not inject into any app.
+- FacePass runs only in System Framework, System UI and NFC Service. It does not inject into any app.
 - On ColorOS, face is not assigned any Android biometric security class, so the system does not offer it to apps. FacePass allows it only for the apps you choose, and only when face suits that authentication. Authentication tied to a key goes to fingerprint by default.
 - With the unlock requirement on, FacePass records whether the screen was unlocked with a password, a fingerprint or another way. It records only the way, never the password or any biometric data.
 - Requests from apps using the legacy fingerprint API are routed into the system authentication prompt, so the apps themselves need no changes.
 - With "Keystore keys" on, new keys created by an app also cover face. After face passes, the result is still checked by the system Keystore and the secure hardware under their own rules; FacePass takes no part in that check. Existing keys are not affected, which is why fingerprint login has to be turned on again in the app.
 - Face images and matching are handled by the system and hardware. FacePass does not handle face data and only learns whether an authentication passed.
+- For tap-to-pay, FacePass only tells whether a payment succeeded. It records no card number or amount, and does not change the payment.
 
 ## FAQ
 
@@ -109,7 +90,7 @@ The unlock requirement may be on, and the screen was unlocked with face or Smart
 
 ### An app is chosen, but face does not appear
 
-Check that "System Framework" and "System UI" are selected in LSPosed and that the device has been rebooted. If it still does not work, open an issue.
+Check that "System Framework", "System UI" and "NFC Service" are selected in LSPosed and that the device has been rebooted. If it still does not work, open an issue.
 
 ## Reporting issues
 
@@ -127,6 +108,11 @@ Search [Issues](https://github.com/axiom-fn/FacePass/issues) first to see whethe
 - [LSPosed](https://github.com/LSPosed/LSPosed)
 - [libxposed](https://github.com/libxposed/api)
 - [Miuix](https://github.com/compose-miuix-ui/miuix)
+- [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass)
+- [Haze](https://github.com/chrisbanes/haze)
+- [Lottie](https://github.com/airbnb/lottie-android)
+
+Third-party components and licenses: see [THIRD-PARTY-NOTICES.md](https://github.com/axiom-fn/FacePass/blob/main/THIRD-PARTY-NOTICES.md).
 
 ## Copyright
 
@@ -136,7 +122,7 @@ Copyright © 2026 axiom-fn. FacePass may not be modified, reposted or redistribu
 
 # FacePass（繁體中文）
 
-原始碼與下載：https://github.com/axiom-fn/FacePass
+下載：https://github.com/axiom-fn/FacePass/releases
 
 FacePass 是一個 LSPosed 模組，讓 ColorOS 的人臉解鎖可以用於 App 的身份驗證。
 
@@ -146,28 +132,11 @@ ColorOS 的人臉預設只用於解鎖螢幕，App 的身份驗證只提供指�
 
 ### 刷臉驗證
 
-App 叫出系統的驗證畫面時，人臉和指紋同時啟用，先通過的一方完成驗證。
-
-- 只對勾選的 App 生效，其他 App 維持原樣。
-- 人臉未通過時，可直接改用指紋。
-- 人臉無法完成的驗證，會改由指紋處理。
-- 支援使用舊版指紋介面的 App 與分身 App。
-- 從鎖屏開啟的 App 同樣適用。
+勾選的 App 可用人臉驗證，人臉和指紋同時啟用，先通過的完成驗證。支援舊版指紋 API、分身 App 和鎖屏。
 
 ### 解鎖方式限制
 
-ColorOS 的人臉是 2D 辨識，安全性不如指紋。開啟後，只有螢幕以你信任的方式解鎖時，App 才可使用人臉；否則只用指紋。
-
-- 關閉：App 隨時可使用人臉。
-- 寬鬆：以密碼或指紋解鎖螢幕後，App 才可使用人臉。
-- 嚴格：以密碼解鎖螢幕後，App 才可使用人臉。
-
-判斷依據是這次解鎖螢幕的方式，直到下次鎖屏為止；以人臉或智慧解鎖解開螢幕時，App 只用指紋。個別 App 可設為「不受解鎖方式限制」。
-
-開啟解鎖方式限制後，鎖定畫面的操作也會改變。
-
-- 在鎖定畫面上只能用指紋解鎖。向上滑動後，等密碼輸入畫面完全顯示，人臉辨識才會啟動。
-- 嚴格模式下，在鎖定畫面向下滑動會直接開啟密碼輸入畫面，此時只能用密碼解鎖。從狀態列、通知或指紋辨識區域向下滑動，則維持原有操作。
+2D 人臉的安全防護：只有用密碼或指紋解鎖螢幕後，App 才能用人臉。分寬鬆、嚴格兩檔，個別 App 可不受限制。
 
 ### 受密鑰保護的 App
 
@@ -175,22 +144,19 @@ ColorOS 的人臉是 2D 辨識，安全性不如指紋。開啟後，只有螢�
 
 ### 流體雲
 
-人臉辨識期間，流體雲會顯示一把鎖和一張人臉，鎖表示目前的狀態：
+人臉辨識時，流體雲顯示鎖和人臉，通過即開鎖，長度可調。
 
-- 辨識中：鎖為關閉狀態。
-- 未通過：鎖左右搖動。
-- 通過：鎖打開。
+### 動態島
 
-長度可在 FacePass 中調整，拖動時即時預覽。
+人臉辨識展開動畫，支援 NFC 支付。
+
+### 成功音效
+
+人臉驗證成功、NFC 支付成功提示音，可自訂。
 
 ### 驗證畫面
 
-- 每個 App 可分別設定：人臉通過後直接繼續，或須點選「繼續」。
-- 背景僅輕微變暗。
-
-### 設定頁
-
-採用 Miuix 風格，支援簡體中文、繁體中文與英文，或跟隨系統語言。可搜尋 App，並可顯示系統 App。
+人臉通過後可自動繼續，每個 App 分別設定。
 
 ## 需要什麼
 
@@ -201,7 +167,7 @@ ColorOS 的人臉是 2D 辨識，安全性不如指紋。開啟後，只有螢�
 
 ## 安裝
 
-1. 安裝 FacePass，在 LSPosed 中啟用，並勾選「系統框架」與「系統介面」。
+1. 安裝 FacePass，在 LSPosed 中啟用，並勾選「系統框架」、「系統介面」與「NFC 服務」。
 2. 重新開機。
 3. 開啟 FacePass，勾選要使用人臉的 App。
 
@@ -224,6 +190,7 @@ ColorOS 的人臉是 2D 辨識，安全性不如指紋。開啟後，只有螢�
 - 使用舊版指紋 API 的 App，其驗證請求會轉入系統的驗證畫面，因此不需改動 App 本身。
 - 開啟「Keystore 密鑰解鎖」後，App 建立新密鑰時會同時納入人臉；人臉通過後，驗證結果仍交由系統的 Keystore 與安全晶片依其原有機制檢查，FacePass 不介入該判定。既有密鑰不受影響，因此需要在 App 中重新開啟指紋登入。
 - 臉部影像與比對由系統與硬體處理，FacePass 不經手臉部資料，僅能得知該次驗證是否通過。
+- 感應付款只判斷這次有沒有付款成功，不記錄卡號、金額，也不改動付款過程。
 
 ## 常見問題
 
@@ -245,7 +212,7 @@ ColorOS 的人臉是 2D 辨識，安全性不如指紋。開啟後，只有螢�
 
 ### 已勾選 App，但沒有出現人臉
 
-請確認 LSPosed 中已勾選「系統框架」與「系統介面」，並已重新開機。若仍無法使用，請至 Issues 回報。
+請確認 LSPosed 中已勾選「系統框架」、「系統介面」與「NFC 服務」，並已重新開機。若仍無法使用，請至 Issues 回報。
 
 ## 回報問題
 
@@ -263,6 +230,11 @@ ColorOS 的人臉是 2D 辨識，安全性不如指紋。開啟後，只有螢�
 - [LSPosed](https://github.com/LSPosed/LSPosed)
 - [libxposed](https://github.com/libxposed/api)
 - [Miuix](https://github.com/compose-miuix-ui/miuix)
+- [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass)
+- [Haze](https://github.com/chrisbanes/haze)
+- [Lottie](https://github.com/airbnb/lottie-android)
+
+第三方元件與授權見 [THIRD-PARTY-NOTICES.md](https://github.com/axiom-fn/FacePass/blob/main/THIRD-PARTY-NOTICES.md)。
 
 ## 版權
 
